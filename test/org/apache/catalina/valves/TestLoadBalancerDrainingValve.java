@@ -56,7 +56,9 @@ public class TestLoadBalancerDrainingValve {
                 { "/test/path", "/test/path" },
                 { "//evil.com/path", "/evil.com/path" },
                 { "////evil.com", "/evil.com" },
-                { "/test/path;JSESSIONID=cafebabe", "/test/path" } };
+                { "/test/path;JSESSIONID=cafebabe", "/test/path" },
+                { "/;JSESSIONID=cafebabe//evil.com", "/evil.com" },
+                { "/;JSESSIONID=cafebabe/evil.com", "/evil.com" } };
 
         List<Object[]> parameterSets = new ArrayList<>();
         for (String jkActivation : jkActivations) {
